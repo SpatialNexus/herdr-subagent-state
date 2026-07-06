@@ -1,0 +1,26 @@
+id = "herdr-subagent-state"
+name = "Sub-Agent State Bridge"
+version = "0.1.0"
+min_herdr_version = "0.7.0"
+description = "Reports Herdr working state while native agent tools and sub-agents are active."
+platforms = ["linux", "macos"]
+
+[[actions]]
+id = "install"
+title = "Install native agent hooks"
+command = ["sh", "install/install.sh"]
+
+[[actions]]
+id = "uninstall"
+title = "Uninstall native agent hooks"
+command = ["sh", "install/uninstall.sh"]
+
+[[actions]]
+id = "debug-explain"
+title = "Explain current Herdr agent state"
+command = ["sh", "actions/debug-explain.sh"]
+
+[[actions]]
+id = "reset-state"
+title = "Reset sub-agent state reports"
+command = ["sh", "actions/reset-state.sh"]

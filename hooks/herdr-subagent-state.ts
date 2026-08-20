@@ -83,8 +83,8 @@ function reportMetadata(): void {
     AGENT,
     "--applies-to-source",
     SOURCE,
-    "--display-agent",
-    DISPLAY_AGENT,
+    // Identity is pane-label.sh's job; this hook reports STATE only
+    // (see claude-agents patches/).
     "--state-label",
     "working=active",
     "--state-label",

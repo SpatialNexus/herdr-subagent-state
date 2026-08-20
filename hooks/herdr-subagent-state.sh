@@ -144,7 +144,8 @@ with open(lock_path(path), "a+", encoding="utf-8") as lock_file:
     seq = state["seq"]
     save_state(path, state)
 
-report([bin_path, "pane", "report-metadata", pane, "--source", f"{source}.metadata", "--agent", agent, "--applies-to-source", source, "--display-agent", display, "--state-label", "working=active", "--state-label", "blocked=awaiting input"])
+# Identity is pane-label.sh's job; this hook reports STATE only (see claude-agents patches/).
+report([bin_path, "pane", "report-metadata", pane, "--source", f"{source}.metadata", "--agent", agent, "--applies-to-source", source, "--state-label", "working=active", "--state-label", "blocked=awaiting input"])
 report([bin_path, "pane", "report-agent", pane, "--source", source, "--agent", agent, "--state", next_state, "--custom-status", status, "--seq", str(seq)])
 PY
 
